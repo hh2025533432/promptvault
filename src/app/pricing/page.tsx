@@ -86,9 +86,9 @@ export default function PricingPage() {
                     </li>
                   ))}
                 </ul>
-                {/* Gumroad Payment Link — Replace with your actual Gumroad product URL */}
+                {/* Gumroad Payment Link — https://8044894468560.gumroad.com/l/nqgchsb */}
                 <a
-                  href="https://your-username.gumroad.com/l/promptvault-premium"
+                  href="https://8044894468560.gumroad.com/l/nqgchsb"
                   className="btn-shine block w-full text-center px-6 py-3.5 rounded-xl bg-gradient-to-r from-accent-violet to-accent-blue text-white font-semibold hover:shadow-lg hover:shadow-accent-violet/30 transition-all"
                 >
                   Pay $9.99 — Lifetime Access
