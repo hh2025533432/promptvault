@@ -1,9 +1,14 @@
+"use client";
+
+import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Check, Shield, Zap, Sparkles, ArrowRight } from "lucide-react";
+import { Check, Shield, Zap, Sparkles, ArrowRight, Copy, Download, Search, BookOpen } from "lucide-react";
 import Link from "next/link";
 
 export default function PricingPage() {
+  const [showPurchaseFlow, setShowPurchaseFlow] = useState(false);
+
   return (
     <>
       <Navbar />
@@ -34,7 +39,7 @@ export default function PricingPage() {
                 <ul className="space-y-3 mb-8">
                   {[
                     "40+ free prompts",
-                    "All 8 categories",
+                    "All 12 categories",
                     "Basic search",
                     "Community access",
                     "No credit card required",
@@ -69,8 +74,8 @@ export default function PricingPage() {
                     "77 premium prompts (12 categories)",
                     "Weekly new prompt drops",
                     "Advanced search & filters",
-                    "Copy & customize tools",
-                    "Priority support",
+                    "One-click copy to clipboard",
+                    "Bulk download (JSON & Markdown)",
                     "Request custom prompts",
                     "Early access to new categories",
                     "Commercial use license",
@@ -89,13 +94,13 @@ export default function PricingPage() {
                   Pay $9.99 — Lifetime Access
                 </a>
                 <p className="text-center text-xs text-gray-600 mt-3">
-                  Secure payment via Gumroad
+                  Secure payment via Gumroad • Instant access
                 </p>
               </div>
             </div>
 
             {/* Trust badges */}
-            <div className="flex flex-wrap items-center justify-center gap-8 mb-16">
+            <div className="flex flex-wrap items-center justify-center gap-8 mb-12">
               {[
                 { icon: Shield, label: "30-day money-back guarantee" },
                 { icon: Zap, label: "Instant access after payment" },
@@ -106,6 +111,85 @@ export default function PricingPage() {
                   {item.label}
                 </div>
               ))}
+            </div>
+
+            {/* ===== After Purchase: How It Works ===== */}
+            <div className="max-w-3xl mx-auto mb-16">
+              <div className="text-center mb-8">
+                <h2 className="text-2xl font-bold mb-2">After You Purchase</h2>
+                <p className="text-gray-400 text-sm">
+                  Here's exactly what happens after you buy — and how to start using your prompts.
+                </p>
+              </div>
+
+              <div className="glass rounded-2xl p-8">
+                <div className="space-y-6">
+                  {[
+                    {
+                      step: "01",
+                      icon: Zap,
+                      title: "Complete Payment on Gumroad",
+                      desc: "Click the 'Pay $9.99' button above. You'll be taken to Gumroad's secure checkout. Pay with credit card or PayPal. Takes under 60 seconds.",
+                    },
+                    {
+                      step: "02",
+                      icon: Copy,
+                      title: "Receive Your License Key",
+                      desc: "After payment, Gumroad will email you a receipt containing your unique license key. You'll also be redirected to our activation page automatically.",
+                    },
+                    {
+                      step: "03",
+                      icon: Search,
+                      title: "Activate & Access Your Dashboard",
+                      desc: "Enter your license key on the activation page (it's auto-filled if you came from Gumroad). You'll instantly get access to your personal dashboard with all 77 prompts unlocked.",
+                    },
+                    {
+                      step: "04",
+                      icon: Download,
+                      title: "Search, Copy, Download — Use Anywhere",
+                      desc: "In your dashboard: search by keyword, filter by category, one-click copy any prompt to clipboard, or bulk download all prompts as JSON or Markdown. Paste into ChatGPT, Claude, or Gemini and get results instantly.",
+                    },
+                  ].map((item, i) => (
+                    <div key={i} className="flex gap-4">
+                      <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-accent-violet/10 border border-accent-violet/20 flex items-center justify-center">
+                        <span className="text-sm font-bold text-accent-violet">{item.step}</span>
+                      </div>
+                      <div>
+                        <h4 className="text-white font-semibold text-sm flex items-center gap-2">
+                          <item.icon className="w-4 h-4 text-accent-violet" />
+                          {item.title}
+                        </h4>
+                        <p className="text-gray-400 text-sm mt-1 leading-relaxed">{item.desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-8 pt-6 border-t border-white/5">
+                  <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                    <BookOpen className="w-8 h-8 text-accent-violet flex-shrink-0" />
+                    <div>
+                      <p className="text-sm text-gray-300 font-medium">Pro tip: After activation, bookmark your dashboard.</p>
+                      <p className="text-xs text-gray-500 mt-1">
+                        Your license stays active in your browser. Come back anytime — no login needed.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Quick link to activate existing license */}
+            <div className="text-center mb-16">
+              <p className="text-sm text-gray-500 mb-3">Already purchased?</p>
+              <Link
+                href="/access"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl glass glass-hover text-white font-medium text-sm"
+              >
+                <Shield className="w-4 h-4 text-accent-violet" />
+                Activate Your License
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
 
             {/* FAQ */}
@@ -122,8 +206,16 @@ export default function PricingPage() {
                     a: "We accept all major credit cards and PayPal through Gumroad. All transactions are encrypted and secure.",
                   },
                   {
-                    q: "How do I get access after paying?",
-                    a: "Immediately! After successful payment, you'll be redirected back to the site with all prompts unlocked. You'll also receive an email receipt.",
+                    q: "What happens after I pay?",
+                    a: "1) You'll receive a license key in your email from Gumroad. 2) You'll be redirected to our activation page. 3) Enter your key → instant access to your dashboard with all 77 prompts, search, copy, and download features.",
+                  },
+                  {
+                    q: "How do I actually use the prompts?",
+                    a: "In your dashboard, you can search by keyword, filter by category, and with one click copy any prompt to your clipboard. Then paste it into ChatGPT, Claude, or Gemini. Replace the [PLACEHOLDERS] with your specifics, and get professional results instantly. You can also bulk download all prompts as JSON or Markdown.",
+                  },
+                  {
+                    q: "Can I download all prompts at once?",
+                    a: "Yes! Your dashboard includes one-click bulk download — export all prompts as JSON (for tool integration) or Markdown (for reading/import). Filter first to download specific categories.",
                   },
                   {
                     q: "What if I want a refund?",
@@ -135,7 +227,7 @@ export default function PricingPage() {
                       {faq.q}
                       <span className="text-gray-500 group-open:rotate-45 transition-transform text-xl">+</span>
                     </summary>
-                    <p className="mt-3 text-gray-400 text-sm leading-relaxed">{faq.a}</p>
+                    <p className="mt-3 text-gray-400 text-sm leading-relaxed whitespace-pre-line">{faq.a}</p>
                   </details>
                 ))}
               </div>
