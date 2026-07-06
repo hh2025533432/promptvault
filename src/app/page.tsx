@@ -4,12 +4,13 @@ import { categories, prompts, getFreePrompts } from "@/data/prompts";
 import {
   Sparkles, Lock, Check, ChevronDown, Star, Zap, ArrowRight,
   Megaphone, Code2, PenLine, Briefcase, Palette, GraduationCap, Share2,
-  TrendingUp, Users, Clock, Shield,
+  TrendingUp, Search, Users, Clock, Shield, Headphones, BarChart3,
 } from "lucide-react";
 import Link from "next/link";
 
 const iconMap: Record<string, any> = {
   Megaphone, Code2, PenLine, Briefcase, Zap, Palette, GraduationCap, Share2,
+  TrendingUp, Search, Headphones, BarChart3,
 };
 
 export default function HomePage() {
@@ -31,21 +32,21 @@ export default function HomePage() {
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass mb-8 animate-fade-in">
               <Sparkles className="w-3.5 h-3.5 text-accent-violet" />
               <span className="text-xs text-gray-400 font-medium">
-                500+ Tested Prompts | Updated Weekly
+                🆕 77 Expert Prompts | Updated Weekly | 12 Categories
               </span>
             </div>
 
             {/* Headline */}
             <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-[1.1] mb-6 animate-fade-up">
-              AI Prompts That
+              Stop Guessing.
               <br />
-              <span className="gradient-text">Actually Work</span>
+              <span className="gradient-text">Start Earning.</span>
             </h1>
 
             {/* Subheadline */}
             <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10 animate-fade-up delay-100">
-              Stop wasting hours crafting the perfect prompt. Get instant access to
-              500+ professionally tested prompts for marketing, coding, writing, and more.
+              Copy-paste prompts tested on ChatGPT, Claude, and Gemini. Turn hours of
+              trial-and-error into 30 seconds of copy, paste, and watching AI do exactly what you want.
             </p>
 
             {/* CTAs */}
@@ -55,7 +56,7 @@ export default function HomePage() {
                 className="btn-shine group relative px-8 py-3.5 rounded-xl bg-gradient-to-r from-accent-violet to-accent-blue text-white font-semibold text-base hover:shadow-2xl hover:shadow-accent-violet/30 transition-all w-full sm:w-auto"
               >
                 <span className="flex items-center justify-center gap-2">
-                  Unlock All 500+ Prompts
+                  Unlock All 77 Prompts — $9.99
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </span>
               </Link>
@@ -106,9 +107,9 @@ Include:
           <div className="max-w-7xl mx-auto px-6 lg:px-8">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
               {[
-                { icon: Sparkles, label: "Tested Prompts", value: "500+" },
-                { icon: Users, label: "Active Users", value: "12,000+" },
-                { icon: Star, label: "Average Rating", value: "4.9/5" },
+                { icon: Sparkles, label: "Expert Prompts", value: "77" },
+                { icon: TrendingUp, label: "Weekly New Drops", value: "5+" },
+                { icon: Star, label: "Prompt Quality", value: "4.9/5" },
                 { icon: Clock, label: "Hours Saved Weekly", value: "10+" },
               ].map((stat, i) => (
                 <div key={i} className="text-center">
@@ -241,7 +242,7 @@ Include:
                 {
                   step: "01",
                   title: "Browse & Choose",
-                  description: "Explore 500+ prompts across 8 categories. Find the perfect one for your task.",
+                  description: "Explore 77 prompts across 12 categories. Find the perfect one for your task.",
                   icon: Sparkles,
                 },
                 {
@@ -331,7 +332,7 @@ Include:
                 </div>
                 <ul className="space-y-3 mb-8">
                   {[
-                    "500+ premium prompts",
+                    "All 77 premium prompts",
                     "Weekly new prompt drops",
                     "Advanced search & filters",
                     "Copy & customize tools",

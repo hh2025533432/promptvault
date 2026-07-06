@@ -66,7 +66,7 @@ export default function PricingPage() {
                 </div>
                 <ul className="space-y-3 mb-8">
                   {[
-                    "500+ premium prompts",
+                    "77 premium prompts (12 categories)",
                     "Weekly new prompt drops",
                     "Advanced search & filters",
                     "Copy & customize tools",

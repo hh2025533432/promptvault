@@ -15,20 +15,20 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PromptVault — 500+ Tested AI Prompts That Save You 10+ Hours Every Week",
+  title: "PromptVault — Expert AI Prompts That Save You 10+ Hours Every Week",
   description:
-    "The ultimate library of professionally crafted AI prompts for marketing, coding, writing, business, and more. Stop wasting time with mediocre AI outputs.",
+    "Copy-paste prompts tested on ChatGPT, Claude & Gemini. 12 categories: Marketing, SEO, Coding, Sales, Writing, Business, Customer Service, Data Analytics & more. Pay once, access forever.",
   keywords: [
     "AI prompts",
     "ChatGPT prompts",
     "prompt engineering",
-    "AI tools",
+    "Claude prompts",
     "prompt library",
   ],
   openGraph: {
-    title: "PromptVault — 500+ Tested AI Prompts",
+    title: "PromptVault — Expert AI Prompts",
     description:
-      "The ultimate library of professionally crafted AI prompts. Save 10+ hours every week.",
+      "Copy-paste prompts tested on ChatGPT, Claude & Gemini. Marketing, SEO, coding, sales, writing, and more.",
     type: "website",
   },
 };
