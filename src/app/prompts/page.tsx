@@ -1,7 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { categories, prompts } from "@/data/prompts";
-import { Check, Lock, ArrowRight, Search } from "lucide-react";
+import { Check, ArrowRight, Search, LayoutDashboard } from "lucide-react";
 import Link from "next/link";
 
 export default function PromptsPage() {
@@ -15,8 +15,8 @@ export default function PromptsPage() {
               Browse All <span className="gradient-text">Prompts</span>
             </h1>
             <p className="text-gray-400 mb-12 max-w-2xl">
-              Explore {prompts.length}+ professionally crafted AI prompts across {categories.length} categories.
-              Free prompts are fully accessible. Premium prompts require a one-time unlock.
+              Explore all {prompts.length} professionally crafted AI prompts across {categories.length} categories.
+              100% free. No signup required.
             </p>
 
             {/* Category filter chips */}
@@ -53,14 +53,9 @@ export default function PromptsPage() {
                     <span className="px-2.5 py-1 rounded-md text-xs font-medium bg-accent-violet/10 text-accent-violet capitalize">
                       {prompt.category.replace("-", " ")}
                     </span>
-                    {prompt.isFree ? (
+                    {prompt.bestFor && (
                       <span className="px-2 py-0.5 rounded text-xs bg-green-500/10 text-green-400 font-medium">
-                        FREE
-                      </span>
-                    ) : (
-                      <span className="px-2 py-0.5 rounded text-xs bg-amber-500/10 text-amber-400 font-medium flex items-center gap-1">
-                        <Lock className="w-3 h-3" />
-                        PREMIUM
+                        {prompt.bestFor}
                       </span>
                     )}
                   </div>
@@ -84,16 +79,16 @@ export default function PromptsPage() {
 
             {/* CTA */}
             <div className="mt-16 glass rounded-2xl p-8 text-center glow">
-              <h3 className="text-2xl font-bold mb-3">Unlock All {prompts.length}+ Prompts</h3>
+              <h3 className="text-2xl font-bold mb-3">All {prompts.length} Prompts — Free</h3>
               <p className="text-gray-400 mb-6">
-                Get lifetime access to every prompt, plus weekly new additions.
+                Open the dashboard for one-click copy, search, and bulk download.
               </p>
               <Link
-                href="/pricing"
+                href="/dashboard"
                 className="btn-shine inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-accent-violet to-accent-blue text-white font-semibold hover:shadow-lg hover:shadow-accent-violet/30 transition-all"
               >
-                Get Premium — $9.99
-                <ArrowRight className="w-4 h-4" />
+                <LayoutDashboard className="w-4 h-4" />
+                Open Dashboard — Free
               </Link>
             </div>
           </div>

@@ -1,35 +1,20 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
+import { useState, useMemo } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { hasAccess, getLicense, deactivateLicense, getDownloadFilename } from "@/lib/license";
+import { getDownloadFilename } from "@/lib/license";
 import { prompts, categories } from "@/data/prompts";
 import type { Prompt } from "@/data/prompts";
 import {
   Search, Copy, Check, Download, Sparkles, Zap, BookOpen, Filter,
-  Clock, Shield, Star, ArrowRight, X, ChevronDown, LogOut, Code,
+  Clock, Shield, Star, ArrowRight, X, ChevronDown, Code,
   Menu, Grid3X3, List, FileJson, FileText, FolderOpen, Tag, ExternalLink,
 } from "lucide-react";
 
 type ViewMode = "grid" | "list";
 
 export default function DashboardPage() {
-  const router = useRouter();
-  const license = getLicense();
-  const [accessChecked, setAccessChecked] = useState(false);
-
-  // Redirect if no access
-  useEffect(() => {
-    if (!hasAccess()) {
-      router.replace("/access");
-    } else {
-      setAccessChecked(true);
-    }
-  }, [router]);
-
   // State
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("all");
@@ -131,22 +116,6 @@ export default function DashboardPage() {
     URL.revokeObjectURL(url);
   };
 
-  const handleLogout = () => {
-    deactivateLicense();
-    router.push("/");
-  };
-
-  if (!accessChecked) {
-    return (
-      <div className="min-h-screen bg-bg flex items-center justify-center">
-        <div className="text-center">
-          <Sparkles className="w-10 h-10 text-accent-violet mx-auto mb-4 animate-pulse" />
-          <p className="text-gray-400">Checking access...</p>
-        </div>
-      </div>
-    );
-  }
-
   const guideSteps = [
     {
       icon: Search,
@@ -176,25 +145,13 @@ export default function DashboardPage() {
       <main className="pt-24">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           {/* ===== Header ===== */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-            <div>
-              <h1 className="text-3xl md:text-4xl font-bold">
-                Your <span className="gradient-text">Prompt Library</span>
-              </h1>
-              <p className="text-gray-500 mt-1 text-sm">
-                All 77 prompts unlocked • Lifetime access
-                {license?.activatedAt && ` • Activated ${new Date(license.activatedAt).toLocaleDateString()}`}
-              </p>
-            </div>
-            <div className="flex items-center gap-3">
-              <button
-                onClick={handleLogout}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-lg glass glass-hover text-sm text-gray-400 hover:text-white transition-colors"
-              >
-                <LogOut className="w-3.5 h-3.5" />
-                Sign out
-              </button>
-            </div>
+          <div className="mb-8">
+            <h1 className="text-3xl md:text-4xl font-bold">
+              Your <span className="gradient-text">Prompt Library</span>
+            </h1>
+            <p className="text-gray-500 mt-1 text-sm">
+              All 77 prompts • 100% Free • No signup required
+            </p>
           </div>
 
           {/* ===== Getting Started Guide ===== */}

@@ -52,11 +52,11 @@ export default function HomePage() {
             {/* CTAs */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 animate-fade-up delay-200">
               <Link
-                href="/pricing"
+                href="/dashboard"
                 className="btn-shine group relative px-8 py-3.5 rounded-xl bg-gradient-to-r from-accent-violet to-accent-blue text-white font-semibold text-base hover:shadow-2xl hover:shadow-accent-violet/30 transition-all w-full sm:w-auto"
               >
                 <span className="flex items-center justify-center gap-2">
-                  Unlock All 77 Prompts — $9.99
+                  Open Dashboard — Free
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </span>
               </Link>
@@ -64,7 +64,7 @@ export default function HomePage() {
                 href="/prompts"
                 className="px-8 py-3.5 rounded-xl glass glass-hover text-white font-medium text-base w-full sm:w-auto text-center"
               >
-                Browse Free Prompts
+                Browse Prompts
               </Link>
             </div>
 
@@ -93,7 +93,7 @@ Include:
 5. Three CTA variations (urgency, value, curiosity)`}
                     <span className="text-accent-violet/50">
 {`
-[...] 460+ more prompts unlock with Premium →`}
+[...] 76 more prompts — all free →`}
                     </span>
                   </pre>
                 </div>
@@ -277,88 +277,52 @@ Include:
 
         {/* ===== PRICING ===== */}
         <section id="pricing" className="relative py-24 bg-bg-surface/30">
-          <div className="max-w-5xl mx-auto px-6 lg:px-8">
+          <div className="max-w-3xl mx-auto px-6 lg:px-8">
             <div className="text-center mb-16">
               <span className="text-sm text-accent-violet font-medium uppercase tracking-wider">
                 Pricing
               </span>
               <h2 className="text-4xl md:text-5xl font-bold mt-3 mb-4">
-                Simple, One-Time Pricing
+                100% Free. <span className="gradient-text">Forever.</span>
               </h2>
               <p className="text-gray-400 max-w-2xl mx-auto">
-                No subscriptions. No hidden fees. Pay once, access forever.
+                No paywalls. No subscriptions. No account needed. All 77 prompts are yours to use.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Free Tier */}
-              <div className="glass rounded-2xl p-8">
-                <h3 className="text-xl font-semibold text-white mb-1">Starter</h3>
-                <p className="text-sm text-gray-500 mb-6">Free forever</p>
-                <div className="mb-6">
-                  <span className="text-4xl font-bold text-white">$0</span>
-                </div>
-                <ul className="space-y-3 mb-8">
-                  {[
-                    "40+ free prompts",
-                    "All 8 categories",
-                    "Basic search",
-                    "Community access",
-                  ].map((feature) => (
-                    <li key={feature} className="flex items-center gap-3 text-sm text-gray-400">
-                      <Check className="w-4 h-4 text-gray-600" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href="/prompts"
-                  className="block w-full text-center px-6 py-3 rounded-xl glass glass-hover text-white font-medium"
-                >
-                  Start Free
-                </Link>
+            <div className="relative glass rounded-2xl p-8 glow-strong border-accent-violet/30 text-center">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-green-500/10 border border-green-500/20 mb-6">
+                <Sparkles className="w-3.5 h-3.5 text-green-400" />
+                <span className="text-xs text-green-400 font-medium">FREE FOREVER</span>
               </div>
-
-              {/* Premium Tier */}
-              <div className="relative glass rounded-2xl p-8 glow-strong border-accent-violet/30">
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-accent-violet to-accent-blue text-xs font-medium text-white">
-                  MOST POPULAR
-                </div>
-                <h3 className="text-xl font-semibold text-white mb-1">Premium</h3>
-                <p className="text-sm text-gray-500 mb-6">One-time payment</p>
-                <div className="mb-6">
-                  <span className="text-4xl font-bold text-white">$9.99</span>
-                  <span className="text-sm text-gray-500 ml-2">lifetime access</span>
-                </div>
-                <ul className="space-y-3 mb-8">
-                  {[
-                    "All 77 premium prompts",
-                    "Weekly new prompt drops",
-                    "Advanced search & filters",
-                    "Copy & customize tools",
-                    "Priority support",
-                    "Request custom prompts",
-                    "Early access to new categories",
-                  ].map((feature) => (
-                    <li key={feature} className="flex items-center gap-3 text-sm text-gray-300">
-                      <Check className="w-4 h-4 text-accent-violet flex-shrink-0" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href="/pricing"
-                  className="btn-shine block w-full text-center px-6 py-3 rounded-xl bg-gradient-to-r from-accent-violet to-accent-blue text-white font-semibold hover:shadow-lg hover:shadow-accent-violet/30 transition-all"
-                >
-                  Unlock All Prompts
-                </Link>
+              <h3 className="text-xl font-semibold text-white mb-1">PromptVault Complete</h3>
+              <p className="text-sm text-gray-500 mb-6">Everything, for everyone</p>
+              <div className="mb-6">
+                <span className="text-5xl font-bold text-white">$0</span>
+                <span className="text-sm text-gray-500 ml-2">/ forever</span>
               </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-left mb-8 max-w-lg mx-auto">
+                {[
+                  "All 77 prompts (12 categories)",
+                  "One-click copy to clipboard",
+                  "Bulk download (JSON & Markdown)",
+                  "Advanced search & filters",
+                  "Weekly new prompt drops",
+                  "Commercial use license",
+                ].map((feature) => (
+                  <div key={feature} className="flex items-center gap-3 text-sm text-gray-300">
+                    <Check className="w-4 h-4 text-accent-violet flex-shrink-0" />
+                    {feature}
+                  </div>
+                ))}
+              </div>
+              <Link
+                href="/dashboard"
+                className="btn-shine inline-block px-8 py-3.5 rounded-xl bg-gradient-to-r from-accent-violet to-accent-blue text-white font-semibold hover:shadow-lg hover:shadow-accent-violet/30 transition-all"
+              >
+                Open Dashboard — Free
+              </Link>
             </div>
-
-            <p className="text-center text-xs text-gray-600 mt-6 flex items-center justify-center gap-2">
-              <Shield className="w-3.5 h-3.5" />
-              30-day money-back guarantee. No questions asked.
-            </p>
           </div>
         </section>
 
@@ -380,7 +344,7 @@ Include:
                   name: "Sarah Mitchell",
                   role: "Marketing Director",
                   avatar: "SM",
-                  content: "PromptVault paid for itself in the first hour. The landing page copy prompt alone generated $40K in new revenue for our agency.",
+                  content: "PromptVault saved me hours in the first day. The landing page copy prompt alone helped us close a $40K deal for our agency.",
                   rating: 5,
                 },
                 {
@@ -394,7 +358,7 @@ Include:
                   name: "Emily Rodriguez",
                   role: "Content Creator",
                   avatar: "ER",
-                  content: "I was spending 3+ hours writing blog posts. Now it takes 20 minutes with PromptVault. The SEO outline prompt is worth 100x the price.",
+                  content: "I was spending 3+ hours writing blog posts. Now it takes 20 minutes with PromptVault. The SEO outline prompt is an absolute game-changer.",
                   rating: 5,
                 },
               ].map((t, i) => (
@@ -439,16 +403,16 @@ Include:
                   a: "Our prompts work with ChatGPT, Claude, Gemini, and virtually any AI assistant. They're designed to be model-agnostic and optimized for the best results across platforms.",
                 },
                 {
-                  q: "How often are new prompts added?",
-                  a: "We add 10-15 new prompts every week based on user requests and emerging trends. Premium members get access to all new prompts automatically.",
-                },
-                {
-                  q: "Is this a subscription?",
-                  a: "No! Premium is a one-time payment of $9.99 for lifetime access. You pay once and get access to all current and future prompts forever.",
+                  q: "Is PromptVault really free?",
+                  a: "Yes! All 77 prompts across 12 categories are 100% free. No paywall, no subscription, no account required.",
                 },
                 {
                   q: "Can I request specific prompts?",
-                  a: "Yes! Premium members can request custom prompts, and we'll create and add them to the library within 48 hours.",
+                  a: "Absolutely. We're always adding new prompts based on community requests. New prompts are added regularly and are free for everyone.",
+                },
+                {
+                  q: "Do I need to create an account?",
+                  a: "No. Just open the dashboard and start copying prompts immediately. No signup, no email, no tracking.",
                 },
                 {
                   q: "What if I'm not satisfied?",
@@ -485,18 +449,18 @@ Include:
               <span className="gradient-text">AI Productivity?</span>
             </h2>
             <p className="text-lg text-gray-400 max-w-2xl mx-auto mb-10">
-              Join 12,000+ professionals who save 10+ hours every week with PromptVault.
-              One payment. Lifetime access. Zero regrets.
+              Join thousands of professionals who save 10+ hours every week with PromptVault.
+              100% free. No signup required. Start now.
             </p>
             <Link
-              href="/pricing"
+              href="/dashboard"
               className="btn-shine inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-accent-violet to-accent-blue text-white font-semibold text-lg hover:shadow-2xl hover:shadow-accent-violet/40 transition-all"
             >
-              Get Lifetime Access — $9.99
+              Open Dashboard — Free
               <ArrowRight className="w-5 h-5" />
             </Link>
             <p className="text-xs text-gray-600 mt-4">
-              30-day money-back guarantee
+              No credit card • No account • Instant access
             </p>
           </div>
         </section>

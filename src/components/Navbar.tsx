@@ -2,26 +2,23 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Lock, Menu, X, Sparkles, LayoutDashboard } from "lucide-react";
+import { Lock, Menu, X, LayoutDashboard } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { hasAccess } from "@/lib/license";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll);
-    setIsLoggedIn(hasAccess());
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   const navLinks = [
     { href: "/prompts", label: "Browse" },
+    { href: "/dashboard", label: "Dashboard" },
     { href: "/#categories", label: "Categories" },
-    { href: "/pricing", label: "Pricing" },
     { href: "/#faq", label: "FAQ" },
   ];
 
@@ -60,41 +57,15 @@ export default function Navbar() {
         </div>
 
         <div className="hidden md:flex items-center gap-3">
-          {isLoggedIn ? (
-            <>
-              <Link
-                href="/dashboard"
-                className="flex items-center gap-1.5 text-sm text-gray-400 hover:text-white transition-colors"
-              >
-                <LayoutDashboard className="w-4 h-4" />
-                Dashboard
-              </Link>
-              <Link
-                href="/pricing"
-                className="text-sm text-gray-400 hover:text-white transition-colors"
-              >
-                Upgrade
-              </Link>
-            </>
-          ) : (
-            <>
-              <Link
-                href="/access"
-                className="text-sm text-gray-400 hover:text-white transition-colors"
-              >
-                Sign in
-              </Link>
-              <Link
-                href="/pricing"
-                className="btn-shine relative px-5 py-2 rounded-lg bg-gradient-to-r from-accent-violet to-accent-blue text-white text-sm font-medium hover:shadow-lg hover:shadow-accent-violet/30 transition-all"
-              >
-                <span className="flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  Unlock All
-                </span>
-              </Link>
-            </>
-          )}
+          <Link
+            href="/dashboard"
+            className="btn-shine relative px-5 py-2 rounded-lg bg-gradient-to-r from-accent-violet to-accent-blue text-white text-sm font-medium hover:shadow-lg hover:shadow-accent-violet/30 transition-all"
+          >
+            <span className="flex items-center gap-1.5">
+              <LayoutDashboard className="w-3.5 h-3.5" />
+              Open Dashboard
+            </span>
+          </Link>
         </div>
 
         <button
@@ -108,16 +79,6 @@ export default function Navbar() {
       {mobileOpen && (
         <div className="md:hidden bg-bg/95 backdrop-blur-xl border-b border-white/5">
           <div className="px-6 py-4 space-y-3">
-            {isLoggedIn && (
-              <Link
-                href="/dashboard"
-                className="flex items-center gap-2 text-sm text-accent-violet font-medium"
-                onClick={() => setMobileOpen(false)}
-              >
-                <LayoutDashboard className="w-4 h-4" />
-                Dashboard
-              </Link>
-            )}
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -129,11 +90,11 @@ export default function Navbar() {
               </Link>
             ))}
             <Link
-              href={isLoggedIn ? "/dashboard" : "/pricing"}
+              href="/dashboard"
               className="block w-full text-center px-5 py-2.5 rounded-lg bg-gradient-to-r from-accent-violet to-accent-blue text-white text-sm font-medium"
               onClick={() => setMobileOpen(false)}
             >
-              {isLoggedIn ? "Go to Dashboard" : "Unlock All Prompts"}
+              Open Dashboard
             </Link>
           </div>
         </div>

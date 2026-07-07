@@ -1,153 +1,102 @@
 "use client";
 
-import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Check, Shield, Zap, Sparkles, ArrowRight, Copy, Download, Search, BookOpen } from "lucide-react";
+import { Check, Zap, Sparkles, ArrowRight, Copy, Download, Search } from "lucide-react";
 import Link from "next/link";
 
 export default function PricingPage() {
-  const [showPurchaseFlow, setShowPurchaseFlow] = useState(false);
-
   return (
     <>
       <Navbar />
       <main className="pt-24">
         <section className="py-16">
-          <div className="max-w-5xl mx-auto px-6 lg:px-8">
+          <div className="max-w-4xl mx-auto px-6 lg:px-8">
             <div className="text-center mb-16">
               <span className="text-sm text-accent-violet font-medium uppercase tracking-wider">
                 Pricing
               </span>
               <h1 className="text-5xl md:text-6xl font-bold mt-3 mb-4">
-                Choose Your <span className="gradient-text">Plan</span>
+                Everything is <span className="gradient-text">Free</span>
               </h1>
               <p className="text-gray-400 max-w-2xl mx-auto">
-                Start free, upgrade when you're ready. No subscriptions, no hidden fees.
+                No paywalls. No subscriptions. No hidden fees. All 77 prompts are yours to use, forever.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-              {/* Free */}
-              <div className="glass rounded-2xl p-8">
-                <h3 className="text-xl font-semibold text-white mb-1">Starter</h3>
-                <p className="text-sm text-gray-500 mb-6">Perfect for trying out</p>
+            {/* Free Plan Card */}
+            <div className="glass rounded-2xl p-8 glow-strong border-accent-violet/30 mb-12">
+              <div className="text-center">
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-green-500/10 border border-green-500/20 mb-6">
+                  <Sparkles className="w-3.5 h-3.5 text-green-400" />
+                  <span className="text-xs text-green-400 font-medium">100% FREE FOREVER</span>
+                </div>
+                <h3 className="text-2xl font-semibold text-white mb-2">PromptVault Complete</h3>
+                <p className="text-sm text-gray-500 mb-6">Everything, unlocked, for everyone</p>
                 <div className="mb-6">
-                  <span className="text-5xl font-bold text-white">$0</span>
+                  <span className="text-6xl font-bold text-white">$0</span>
                   <span className="text-sm text-gray-500 ml-2">/ forever</span>
                 </div>
-                <ul className="space-y-3 mb-8">
-                  {[
-                    "40+ free prompts",
-                    "All 12 categories",
-                    "Basic search",
-                    "Community access",
-                    "No credit card required",
-                  ].map((f) => (
-                    <li key={f} className="flex items-center gap-3 text-sm text-gray-400">
-                      <Check className="w-4 h-4 text-gray-600 flex-shrink-0" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href="/prompts"
-                  className="block w-full text-center px-6 py-3 rounded-xl glass glass-hover text-white font-medium"
-                >
-                  Start Free
-                </Link>
               </div>
 
-              {/* Premium */}
-              <div className="relative glass rounded-2xl p-8 glow-strong border-accent-violet/30">
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-accent-violet to-accent-blue text-xs font-medium text-white">
-                  MOST POPULAR
-                </div>
-                <h3 className="text-xl font-semibold text-white mb-1">Premium</h3>
-                <p className="text-sm text-gray-500 mb-6">For serious professionals</p>
-                <div className="mb-6">
-                  <span className="text-5xl font-bold text-white">$9.99</span>
-                  <span className="text-sm text-gray-500 ml-2">/ lifetime</span>
-                </div>
-                <ul className="space-y-3 mb-8">
-                  {[
-                    "77 premium prompts (12 categories)",
-                    "Weekly new prompt drops",
-                    "Advanced search & filters",
-                    "One-click copy to clipboard",
-                    "Bulk download (JSON & Markdown)",
-                    "Request custom prompts",
-                    "Early access to new categories",
-                    "Commercial use license",
-                  ].map((f) => (
-                    <li key={f} className="flex items-center gap-3 text-sm text-gray-300">
-                      <Check className="w-4 h-4 text-accent-violet flex-shrink-0" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                {/* Gumroad Payment Link — https://8044894468560.gumroad.com/l/nqgchsb */}
-                <a
-                  href="https://8044894468560.gumroad.com/l/nqgchsb"
-                  className="btn-shine block w-full text-center px-6 py-3.5 rounded-xl bg-gradient-to-r from-accent-violet to-accent-blue text-white font-semibold hover:shadow-lg hover:shadow-accent-violet/30 transition-all"
-                >
-                  Pay $9.99 — Lifetime Access
-                </a>
-                <p className="text-center text-xs text-gray-600 mt-3">
-                  Secure payment via Gumroad • Instant access
-                </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-8">
+                {[
+                  "All 77 premium prompts (12 categories)",
+                  "One-click copy to clipboard",
+                  "Bulk download (JSON & Markdown)",
+                  "Advanced search & category filters",
+                  "Grid & list view modes",
+                  "Weekly new prompt drops",
+                  "Commercial use license",
+                  "No signup or account needed",
+                ].map((f) => (
+                  <div key={f} className="flex items-center gap-3 text-sm text-gray-300">
+                    <Check className="w-4 h-4 text-accent-violet flex-shrink-0" />
+                    {f}
+                  </div>
+                ))}
               </div>
+
+              <Link
+                href="/dashboard"
+                className="btn-shine block w-full text-center px-6 py-3.5 rounded-xl bg-gradient-to-r from-accent-violet to-accent-blue text-white font-semibold hover:shadow-lg hover:shadow-accent-violet/30 transition-all"
+              >
+                Open Dashboard — Free
+              </Link>
+              <p className="text-center text-xs text-gray-600 mt-3">
+                No credit card • No account • Instant access
+              </p>
             </div>
 
-            {/* Trust badges */}
-            <div className="flex flex-wrap items-center justify-center gap-8 mb-12">
-              {[
-                { icon: Shield, label: "30-day money-back guarantee" },
-                { icon: Zap, label: "Instant access after payment" },
-                { icon: Sparkles, label: "Lifetime updates included" },
-              ].map((item) => (
-                <div key={item.label} className="flex items-center gap-2 text-sm text-gray-500">
-                  <item.icon className="w-4 h-4 text-accent-violet" />
-                  {item.label}
-                </div>
-              ))}
-            </div>
-
-            {/* ===== After Purchase: How It Works ===== */}
-            <div className="max-w-3xl mx-auto mb-16">
-              <div className="text-center mb-8">
-                <h2 className="text-2xl font-bold mb-2">After You Purchase</h2>
-                <p className="text-gray-400 text-sm">
-                  Here's exactly what happens after you buy — and how to start using your prompts.
-                </p>
-              </div>
-
+            {/* How It Works */}
+            <div className="max-w-2xl mx-auto mb-16">
+              <h2 className="text-2xl font-bold text-center mb-8">How to Use PromptVault</h2>
               <div className="glass rounded-2xl p-8">
                 <div className="space-y-6">
                   {[
                     {
                       step: "01",
-                      icon: Zap,
-                      title: "Complete Payment on Gumroad",
-                      desc: "Click the 'Pay $9.99' button above. You'll be taken to Gumroad's secure checkout. Pay with credit card or PayPal. Takes under 60 seconds.",
+                      icon: Search,
+                      title: "Open the Dashboard",
+                      desc: "Click 'Open Dashboard' above. No signup needed — you're in instantly.",
                     },
                     {
                       step: "02",
                       icon: Copy,
-                      title: "Receive Your License Key",
-                      desc: "After payment, Gumroad will email you a receipt containing your unique license key. You'll also be redirected to our activation page automatically.",
+                      title: "Search & Copy",
+                      desc: "Search by keyword, filter by category. Click 'Copy Prompt' on any prompt to copy it to your clipboard.",
                     },
                     {
                       step: "03",
-                      icon: Search,
-                      title: "Activate & Access Your Dashboard",
-                      desc: "Enter your license key on the activation page (it's auto-filled if you came from Gumroad). You'll instantly get access to your personal dashboard with all 77 prompts unlocked.",
+                      icon: Zap,
+                      title: "Paste into Your AI Tool",
+                      desc: "Paste the prompt into ChatGPT, Claude, or Gemini. Replace [PLACEHOLDERS] with your specifics.",
                     },
                     {
                       step: "04",
                       icon: Download,
-                      title: "Search, Copy, Download — Use Anywhere",
-                      desc: "In your dashboard: search by keyword, filter by category, one-click copy any prompt to clipboard, or bulk download all prompts as JSON or Markdown. Paste into ChatGPT, Claude, or Gemini and get results instantly.",
+                      title: "Download Everything (Optional)",
+                      desc: "Want all prompts offline? Download them as JSON or Markdown with one click.",
                     },
                   ].map((item, i) => (
                     <div key={i} className="flex gap-4">
@@ -164,62 +113,33 @@ export default function PricingPage() {
                     </div>
                   ))}
                 </div>
-
-                <div className="mt-8 pt-6 border-t border-white/5">
-                  <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
-                    <BookOpen className="w-8 h-8 text-accent-violet flex-shrink-0" />
-                    <div>
-                      <p className="text-sm text-gray-300 font-medium">Pro tip: After activation, bookmark your dashboard.</p>
-                      <p className="text-xs text-gray-500 mt-1">
-                        Your license stays active in your browser. Come back anytime — no login needed.
-                      </p>
-                    </div>
-                  </div>
-                </div>
               </div>
-            </div>
-
-            {/* Quick link to activate existing license */}
-            <div className="text-center mb-16">
-              <p className="text-sm text-gray-500 mb-3">Already purchased?</p>
-              <Link
-                href="/access"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl glass glass-hover text-white font-medium text-sm"
-              >
-                <Shield className="w-4 h-4 text-accent-violet" />
-                Activate Your License
-                <ArrowRight className="w-4 h-4" />
-              </Link>
             </div>
 
             {/* FAQ */}
             <div className="max-w-2xl mx-auto">
-              <h2 className="text-2xl font-bold text-center mb-8">Payment FAQ</h2>
+              <h2 className="text-2xl font-bold text-center mb-8">FAQ</h2>
               <div className="space-y-4">
                 {[
                   {
-                    q: "Is this really a one-time payment?",
-                    a: "Yes! You pay $9.99 once and get lifetime access to all current and future prompts. No recurring charges, ever.",
+                    q: "Is this really free?",
+                    a: "Yes! All 77 prompts across 12 categories are 100% free. No paywall, no subscription, no hidden costs.",
                   },
                   {
-                    q: "What payment methods do you accept?",
-                    a: "We accept all major credit cards and PayPal through Gumroad. All transactions are encrypted and secure.",
+                    q: "Do I need to create an account?",
+                    a: "No. Just open the dashboard and start using prompts immediately. No signup, no email, no tracking.",
                   },
                   {
-                    q: "What happens after I pay?",
-                    a: "1) You'll receive a license key in your email from Gumroad. 2) You'll be redirected to our activation page. 3) Enter your key → instant access to your dashboard with all 77 prompts, search, copy, and download features.",
+                    q: "Can I download all prompts?",
+                    a: "Yes. Your dashboard includes one-click bulk download as JSON and Markdown formats.",
                   },
                   {
-                    q: "How do I actually use the prompts?",
-                    a: "In your dashboard, you can search by keyword, filter by category, and with one click copy any prompt to your clipboard. Then paste it into ChatGPT, Claude, or Gemini. Replace the [PLACEHOLDERS] with your specifics, and get professional results instantly. You can also bulk download all prompts as JSON or Markdown.",
+                    q: "Can I use these prompts commercially?",
+                    a: "Yes. The output you generate is yours. Use it for clients, products, content — whatever you want.",
                   },
                   {
-                    q: "Can I download all prompts at once?",
-                    a: "Yes! Your dashboard includes one-click bulk download — export all prompts as JSON (for tool integration) or Markdown (for reading/import). Filter first to download specific categories.",
-                  },
-                  {
-                    q: "What if I want a refund?",
-                    a: "Just email us within 30 days of your purchase and we'll refund you immediately, no questions asked.",
+                    q: "How often are new prompts added?",
+                    a: "We add new prompts regularly based on user requests and emerging AI trends. All new prompts are free too.",
                   },
                 ].map((faq, i) => (
                   <details key={i} className="group glass rounded-xl px-6 py-4">
@@ -227,10 +147,21 @@ export default function PricingPage() {
                       {faq.q}
                       <span className="text-gray-500 group-open:rotate-45 transition-transform text-xl">+</span>
                     </summary>
-                    <p className="mt-3 text-gray-400 text-sm leading-relaxed whitespace-pre-line">{faq.a}</p>
+                    <p className="mt-3 text-gray-400 text-sm leading-relaxed">{faq.a}</p>
                   </details>
                 ))}
               </div>
+            </div>
+
+            {/* CTA */}
+            <div className="text-center mt-16 mb-8">
+              <Link
+                href="/dashboard"
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-accent-violet to-accent-blue text-white font-semibold hover:shadow-lg hover:shadow-accent-violet/30 transition-all"
+              >
+                Start Using Prompts — Free
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
           </div>
         </section>
